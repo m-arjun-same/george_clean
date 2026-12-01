@@ -67,7 +67,7 @@
       scrollTrigger: { trigger: img.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
-  /* Services statement: word-by-word grey-to-white scrub; "considered." stays gold */
+  /* Services statement: word-by-word grey-to-white scrub; "considered." stays red */
   var stmt = document.getElementById('servicesStatement');
   if (stmt) {
     var nodes = Array.prototype.slice.call(stmt.childNodes);

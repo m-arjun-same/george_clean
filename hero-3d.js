@@ -8,6 +8,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var stage = document.getElementById('heroStage');
   var canvas = document.getElementById('heroCanvas');
   var loading = document.getElementById('heroLoading');
+  var loadingFill = document.getElementById('heroLoadingFill');
+  var loadingPct = document.getElementById('heroLoadingPct');
   var hint = document.getElementById('heroHint');
   if (!stage || !canvas) return;
   if (!window.WebGLRenderingContext) { stage.style.display = 'none'; return; }
@@ -30,12 +32,12 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   camera.position.set(0, 1.6, 8.4);
   camera.lookAt(0, 0.6, 0);
 
-  /* Studio lights: white key, gold rim (brand #C5A064), cool fill */
+  /* Studio lights: white key, red rim (brand #D12424), cool fill */
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
   var key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(5, 8, 6);
   scene.add(key);
-  var rim = new THREE.DirectionalLight(0xc5a064, 1.6);
+  var rim = new THREE.DirectionalLight(0xd12424, 1.6);
   rim.position.set(-6, 4, -6);
   scene.add(rim);
   var fill = new THREE.DirectionalLight(0xbfd4ff, 0.7);
@@ -62,14 +64,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       env.add(m);
     }
     strip(0, 4.8, 0, 14, 4, 0xffffff, 6);      /* softbox above */
-    strip(-9, 2, 0, 4, 3, 0xc5a064, 2.5);      /* gold strip left */
+    strip(-9, 2, 0, 4, 3, 0xd12424, 2.5);      /* red strip left */
     strip(9, 2, 0, 4, 3, 0xffffff, 3);         /* white strip right */
     strip(0, 2, -9, 10, 3, 0xffffff, 1.5);     /* back glow */
     scene.environment = pmrem.fromScene(env, 0.06).texture;
     pmrem.dispose();
   } catch (e) { /* reflections optional */ }
 
-  /* Floor shadow blob + thin gold stage ring */
+  /* Floor shadow blob + thin red stage ring */
   var carGroup = new THREE.Group();
   carGroup.rotation.y = -0.55;
   scene.add(carGroup);
@@ -96,7 +98,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   carGroup.add(shadow);
   var ring = new THREE.Mesh(
     new THREE.RingGeometry(3.05, 3.12, 96),
-    new THREE.MeshBasicMaterial({ color: 0xc5a064, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+    new THREE.MeshBasicMaterial({ color: 0xd12424, transparent: true, opacity: 0.4, side: THREE.DoubleSide })
   );
   ring.rotation.x = -Math.PI / 2;
   ring.position.y = 0.02;
@@ -115,7 +117,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* pull back on narrow screens so the car never clips the sides */
-    camera.position.z = Math.min(8.2 / Math.max(camera.aspect, 0.55), 18);
+    camera.position.z = Math.min(8.6 / Math.max(camera.aspect, 0.55), 18);
     camera.lookAt(0, 0.7, 0);
     camera.updateProjectionMatrix();
   }
@@ -128,18 +130,26 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     var center = new THREE.Vector3();
     box.getCenter(center);
     var longest = Math.max(size.x, size.y, size.z) || 1;
-    var scale = 5.6 / longest;
+    var scale = 6.0 / longest;
     model.scale.setScalar(scale);
     /* centre X/Z, lowest point (wheels) at y = 0 */
     model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
     carGroup.add(model);
-    camera.position.set(0, 1.5, 8.2);
+    camera.position.set(0, 1.5, 8.6);
     camera.lookAt(0, 0.7, 0);
     loaded = true;
     if (loading) loading.style.display = 'none';
     if (hint) hint.style.opacity = '1';
+    stage.classList.add('is-ready');
+    renderer.render(scene, camera);
     fit();
-  }, undefined, function () {
+  }, function (xhr) {
+    if (xhr.total && loadingFill && loadingPct) {
+      var pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+      loadingFill.style.width = pct + '%';
+      loadingPct.textContent = pct + '%';
+    }
+  }, function () {
     stage.style.display = 'none';
   });
 

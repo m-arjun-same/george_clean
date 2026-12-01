@@ -34,7 +34,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   /* Studio lights: white key, red rim (brand #D12424), cool fill */
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  var key = new THREE.DirectionalLight(0xffffff, 1.5);
+  var key = new THREE.DirectionalLight(0xffffff, 1.2);
   key.position.set(5, 8, 6);
   scene.add(key);
   var rim = new THREE.DirectionalLight(0xd12424, 1.6);
@@ -65,8 +65,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     }
     strip(0, 4.8, 0, 14, 4, 0xffffff, 3);      /* softbox above — dim, so the hood stays red */
     strip(-9, 2, 0, 4, 3, 0xd12424, 2.5);      /* red strip left */
-    strip(9, 2, 0, 4, 3, 0xffffff, 2);         /* white strip right */
-    strip(0, 2, -9, 10, 3, 0xffffff, 1.2);     /* back glow */
+    strip(9, 2, 0, 4, 3, 0xd12424, 1.5);       /* red strip right — was white, its reflection washed the bumper pink */
+    strip(0, 2, -9, 10, 3, 0xffffff, 0.9);     /* back glow */
     scene.environment = pmrem.fromScene(env, 0.06).texture;
     pmrem.dispose();
   } catch (e) { /* reflections optional */ }
@@ -136,6 +136,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         o.material.color.copy(RED);
         o.material.roughness = 0.28;
         o.material.metalness = 0;
+        /* blur the clearcoat mirror so bright strips smear into a soft
+           sheen instead of a sharp white band on the bumper fascia */
+        if ('clearcoatRoughness' in o.material) o.material.clearcoatRoughness = 0.3;
       }
     });
     var box = new THREE.Box3().setFromObject(model);

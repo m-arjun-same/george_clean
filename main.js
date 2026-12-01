@@ -107,7 +107,7 @@
       scrollTrigger: {
         trigger: wrap, start: 'top top', end: function () { return '+=' + amount(); },
         pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1,
-        snap: { snapTo: 1 / (count - 1), duration: 0.5, ease: 'power2.inOut' }
+        snap: { snapTo: 1 / (count - 1), duration: 0.35, ease: 'power2.inOut' }
       }
     });
     gsap.utils.toArray(track.querySelectorAll('.hpanel figure img')).forEach(function (img) {

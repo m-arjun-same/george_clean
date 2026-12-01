@@ -25,7 +25,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     renderer.outputEncoding = THREE.sRGBEncoding;
   }
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.0;
 
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
@@ -34,13 +34,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   /* Studio lights: white key, red rim (brand #D12424), cool fill */
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  var key = new THREE.DirectionalLight(0xffffff, 2.2);
+  var key = new THREE.DirectionalLight(0xffffff, 1.5);
   key.position.set(5, 8, 6);
   scene.add(key);
   var rim = new THREE.DirectionalLight(0xd12424, 1.6);
   rim.position.set(-6, 4, -6);
   scene.add(rim);
-  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.7);
+  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.5);
   fill.position.set(-4, 2, 7);
   scene.add(fill);
 
@@ -63,10 +63,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       m.lookAt(0, 0, 0);
       env.add(m);
     }
-    strip(0, 4.8, 0, 14, 4, 0xffffff, 6);      /* softbox above */
+    strip(0, 4.8, 0, 14, 4, 0xffffff, 3);      /* softbox above — dim, so the hood stays red */
     strip(-9, 2, 0, 4, 3, 0xd12424, 2.5);      /* red strip left */
-    strip(9, 2, 0, 4, 3, 0xffffff, 3);         /* white strip right */
-    strip(0, 2, -9, 10, 3, 0xffffff, 1.5);     /* back glow */
+    strip(9, 2, 0, 4, 3, 0xffffff, 2);         /* white strip right */
+    strip(0, 2, -9, 10, 3, 0xffffff, 1.2);     /* back glow */
     scene.environment = pmrem.fromScene(env, 0.06).texture;
     pmrem.dispose();
   } catch (e) { /* reflections optional */ }
@@ -127,12 +127,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     model = gltf.scene;
     /* Buddy: the car itself is red — recolour the body paint materials
        (gallardo_paint / gallardo_paint.001, both clearcoat) and give the
-       paint a glossier finish; glass, chrome, tyres and lights untouched */
-    var RED = new THREE.Color(0xd12424);
+       paint a glossier finish; glass, chrome, tyres and lights untouched.
+       Deep red, so the hood and roof stay red under the studio lights
+       instead of washing out to pink. */
+    var RED = new THREE.Color(0x9e0b16);
     model.traverse(function (o) {
       if (o.isMesh && o.material && /paint/i.test(o.material.name || '')) {
         o.material.color.copy(RED);
-        o.material.roughness = 0.32;
+        o.material.roughness = 0.28;
         o.material.metalness = 0;
       }
     });

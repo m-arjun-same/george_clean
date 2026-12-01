@@ -146,14 +146,14 @@ section{padding:var(--space-l) var(--pad)}
 .hscroll{display:flex;will-change:transform}
 .hpanel{
   flex:0 0 100vw;min-height:100svh;display:grid;grid-template-columns:38% 58%;gap:4%;align-content:center;
-  padding:10rem var(--pad);border-top:1px solid rgba(242,241,237,.14);
+  padding:8rem var(--pad);border-top:1px solid rgba(242,241,237,.14);
 }
 .hpanel-num{font-family:var(--font-heading);font-size:clamp(6.4rem,10vw,9.6rem);line-height:1;color:var(--brand-bc4)}
 .hpanel h3{font-size:clamp(3.6rem,4.5vw,5.8rem);margin-top:var(--gap-m)}
 .hpanel p:not(.hpanel-num):not(.hpanel-eyebrow){color:rgba(242,241,237,.8);max-width:30em;margin-top:var(--gap-l)}
 .hpanel .btn-outline{margin-top:var(--gap-xl);justify-self:start}
 .hpanel figure{grid-row:1 / span 5;grid-column:2;overflow:hidden;border-radius:var(--br-m);align-self:center}
-.hpanel figure img{width:100%;height:clamp(40rem,68vh,72rem);object-fit:cover;will-change:transform}
+.hpanel figure img{width:100%;height:clamp(44rem,80vh,84rem);object-fit:cover;will-change:transform}
 .hpanel-eyebrow{font-family:var(--font-mono);font-size:1.1rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brand-bc4)}
 .hcounter{position:absolute;left:var(--pad);bottom:3.2rem;font-family:var(--font-mono);font-size:1.2rem;letter-spacing:.2em;color:rgba(242,241,237,.75);z-index:3}
 .hcounter span{color:var(--brand-bc5)}

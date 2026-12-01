@@ -96,10 +96,10 @@
       x: function () { return -amount(); }, ease: 'none',
       scrollTrigger: {
         trigger: wrap, start: 'top top', end: function () { return '+=' + amount(); },
-        pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
+        pin: true, scrub: 0.4, invalidateOnRefresh: true, anticipatePin: 1,
         onUpdate: function (self) {
           if (!counter) return;
-          var i = Math.min(count, Math.max(1, Math.round(self.progress * (count - 1)) + 1));
+          var i = Math.min(count, Math.floor(self.progress * count) + 1);
           counter.textContent = ('0' + i).slice(-2);
         }
       }
@@ -148,6 +148,7 @@
       var t = document.querySelector(id);
       if (!t) return;
       e.preventDefault();
+      if (id === '#top') { lenis.scrollTo(0, { offset: 0 }); return; }
       lenis.scrollTo(t, { offset: -20 });
     });
   });

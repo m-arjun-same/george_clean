@@ -110,14 +110,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   var dragging = false;
   var lastX = 0;
   var tilt = 0;
+  var userHoldUntil = 0;
 
   function fit() {
     var w = stage.clientWidth, h = stage.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    /* pull back on narrow screens so the car never clips the sides */
-    camera.position.z = Math.min(8.6 / Math.max(camera.aspect, 0.55), 18);
+    /* pull back only on narrow screens; wide screens keep the designed distance */
+    camera.position.z = camera.aspect >= 1 ? 8.6 : Math.min(8.6 / camera.aspect, 18);
     camera.lookAt(0, 0.7, 0);
     camera.updateProjectionMatrix();
   }
@@ -130,7 +131,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     var center = new THREE.Vector3();
     box.getCenter(center);
     var longest = Math.max(size.x, size.y, size.z) || 1;
-    var scale = 6.0 / longest;
+    var scale = 5.6 / longest;
     model.scale.setScalar(scale);
     /* centre X/Z, lowest point (wheels) at y = 0 */
     model.position.set(-center.x * scale, -box.min.y * scale, -center.z * scale);
@@ -166,7 +167,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     carGroup.rotation.y += dx * 0.005;
     tilt = THREE.MathUtils.clamp(tilt + dx * 0.0004, -0.06, 0.06);
   });
-  function endDrag() { dragging = false; canvas.style.cursor = 'grab'; }
+  function endDrag() { dragging = false; canvas.style.cursor = 'grab'; userHoldUntil = performance.now() + 2500; }
   canvas.addEventListener('pointerup', endDrag);
   canvas.addEventListener('pointercancel', endDrag);
 
@@ -184,7 +185,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     if (!visible || document.hidden) { last = now; return; }
     var dt = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (loaded && !dragging) carGroup.rotation.y += dt * 0.22;
+    if (loaded && !dragging && now > userHoldUntil) carGroup.rotation.y += dt * 0.22;
     carGroup.rotation.x += (tilt - carGroup.rotation.x) * 0.08;
     renderer.render(scene, camera);
   }

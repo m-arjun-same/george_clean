@@ -96,10 +96,11 @@
       x: function () { return -amount(); }, ease: 'none',
       scrollTrigger: {
         trigger: wrap, start: 'top top', end: function () { return '+=' + amount(); },
-        pin: true, scrub: 0.4, invalidateOnRefresh: true, anticipatePin: 1,
+        pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1,
+        snap: { snapTo: 1 / (count - 1), duration: 0.5, ease: 'power2.inOut' },
         onUpdate: function (self) {
           if (!counter) return;
-          var i = Math.min(count, Math.floor(self.progress * count) + 1);
+          var i = Math.min(count, Math.max(1, Math.round(self.progress * (count - 1)) + 1));
           counter.textContent = ('0' + i).slice(-2);
         }
       }

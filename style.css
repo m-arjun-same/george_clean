@@ -104,7 +104,7 @@ section{padding:var(--space-l) var(--pad)}
 /* ---------- hero: carbon texture, centred H1, 3D stage, subcopy bottom ---------- */
 .hero{
   min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
-  padding:11rem var(--pad) 5rem;position:relative;
+  padding:9rem var(--pad) 3.5rem;position:relative;
   background-color:#080808;
   background-image:
     radial-gradient(60rem 40rem at 18% 22%,rgba(255,255,255,.05),transparent 60%),
@@ -118,10 +118,10 @@ section{padding:var(--space-l) var(--pad)}
   background:radial-gradient(62% 46% at 50% 64%, rgba(209,36,36,.22), rgba(209,36,36,.07) 46%, transparent 72%);
 }
 .hero>*{position:relative;z-index:1}
-.hero-title{font-size:clamp(6.4rem,11vw,12.8rem);line-height:1.02}
+.hero-title{font-size:clamp(5.6rem,8.5vw,10rem);line-height:1.02}
 .hero-title .line{display:block;overflow:hidden}
 .hero-title .line-inner{display:block;will-change:transform,filter}
-.hero-stage{position:relative;width:100%;max-width:120rem;height:clamp(38rem,56vh,60rem);cursor:grab;flex:1}
+.hero-stage{position:relative;width:100%;max-width:120rem;height:clamp(32rem,44vh,48rem);cursor:grab;flex:1}
 .hero-stage canvas{width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .9s ease}
 .hero-stage.is-ready canvas{opacity:1}
 .hero-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(34rem,80%);text-align:center}
@@ -169,7 +169,9 @@ section{padding:var(--space-l) var(--pad)}
 .hcounter span{color:var(--brand-bc5)}
 
 /* ---------- services ---------- */
-.services{background:var(--brand-bc1)}
+.approach{padding-bottom:0}
+.services{background:var(--brand-bc1);padding-top:var(--space-m);padding-bottom:0}
+.ordinary{padding-top:var(--space-m)}
 .services-figure{overflow:hidden;border-radius:var(--br-m)}
 .services-figure img{width:100%;height:clamp(36rem,62vh,66rem);object-fit:cover;will-change:transform}
 .services-statement{font-size:clamp(3.6rem,5.8vw,5.8rem);margin-top:var(--space-m);max-width:20em}
@@ -231,7 +233,7 @@ section{padding:var(--space-l) var(--pad)}
   .gallery-trio img{aspect-ratio:16/10}
   .gallery-strip{grid-template-columns:1fr}
   .gallery-strip img{height:20rem}
-  .hero-stage{height:clamp(30rem,46vh,48rem)}
+  .hero-stage{height:clamp(26rem,40vh,44rem)}
   .hero{min-height:92svh;justify-content:space-between}
 }
 @media (max-width:480px){

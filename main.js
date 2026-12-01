@@ -92,21 +92,26 @@
     var track = wrap.querySelector('.hscroll');
     var counter = document.getElementById(counterId);
     var amount = function () { return track.scrollWidth - window.innerWidth; };
+    /* Counter reads the track's real x every frame, so it matches the panel
+       actually on screen — even mid-snap — instead of the smoothed progress */
+    var lastIdx = 0;
+    function syncCounter() {
+      if (!counter) return;
+      var p = Math.min(1, Math.max(0, -gsap.getProperty(track, 'x') / amount()));
+      var i = Math.min(count, Math.max(1, Math.round(p * (count - 1)) + 1));
+      if (i !== lastIdx) { lastIdx = i; counter.textContent = ('0' + i).slice(-2); }
+    }
+    gsap.ticker.add(syncCounter);
     gsap.to(track, {
       x: function () { return -amount(); }, ease: 'none',
       scrollTrigger: {
         trigger: wrap, start: 'top top', end: function () { return '+=' + amount(); },
         pin: true, scrub: 0.5, invalidateOnRefresh: true, anticipatePin: 1,
-        snap: { snapTo: 1 / (count - 1), duration: 0.5, ease: 'power2.inOut' },
-        onUpdate: function (self) {
-          if (!counter) return;
-          var i = Math.min(count, Math.max(1, Math.round(self.progress * (count - 1)) + 1));
-          counter.textContent = ('0' + i).slice(-2);
-        }
+        snap: { snapTo: 1 / (count - 1), duration: 0.5, ease: 'power2.inOut' }
       }
     });
     gsap.utils.toArray(track.querySelectorAll('.hpanel figure img')).forEach(function (img) {
-      gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none',
+      gsap.fromTo(img, { yPercent: -2, scale: 1.06 }, { yPercent: 2, scale: 1.06, ease: 'none',
         scrollTrigger: { trigger: img.closest('.hpanel'), start: 'left right', end: 'right left', scrub: true, horizontal: true } });
     });
   }

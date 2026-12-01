@@ -101,10 +101,10 @@ body.menu-open{overflow:hidden}
 main{position:relative;z-index:2}
 section{padding:var(--space-l) var(--pad)}
 
-/* ---------- hero: carbon texture, centred H1, subcopy bottom ---------- */
+/* ---------- hero: carbon texture, centred H1, 3D stage, subcopy bottom ---------- */
 .hero{
-  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-  padding:12rem var(--pad) 6rem;position:relative;
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:11rem var(--pad) 5rem;position:relative;
   background-color:#080808;
   background-image:
     radial-gradient(60rem 40rem at 18% 22%,rgba(255,255,255,.05),transparent 60%),
@@ -116,7 +116,11 @@ section{padding:var(--space-l) var(--pad)}
 .hero-title{font-size:clamp(6.4rem,11vw,12.8rem);line-height:1.02}
 .hero-title .line{display:block;overflow:hidden}
 .hero-title .line-inner{display:block;will-change:transform,filter}
-.hero-sub{position:absolute;left:0;right:0;bottom:5.2rem;text-align:center;font-size:1.6rem;color:rgba(242,241,237,.8);line-height:1.7}
+.hero-stage{position:relative;width:100%;max-width:120rem;height:clamp(36rem,52vh,56rem);cursor:grab;flex:1}
+.hero-stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:1.1rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(242,241,237,.6)}
+.hero-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-family:var(--font-mono);font-size:1.1rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(242,241,237,.55);opacity:0;transition:opacity var(--time-l) ease}
+.hero-sub{text-align:center;font-size:1.6rem;color:rgba(242,241,237,.8);line-height:1.7;margin-top:var(--gap-xl)}
 
 /* ---------- manifesto ---------- */
 .manifesto{padding-top:var(--space-xl);padding-bottom:var(--space-xl)}
@@ -217,8 +221,8 @@ section{padding:var(--space-l) var(--pad)}
   .gallery-trio img{aspect-ratio:16/10}
   .gallery-strip{grid-template-columns:1fr}
   .gallery-strip img{height:20rem}
-  .hero-sub{position:static;margin-top:var(--space-m)}
-  .hero{min-height:92svh;justify-content:center}
+  .hero-stage{height:clamp(28rem,42vh,44rem)}
+  .hero{min-height:92svh;justify-content:space-between}
 }
 @media (max-width:480px){
   section{padding:var(--space-m) var(--pad)}

@@ -35,13 +35,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   /* Studio lights: white key, red rim (brand #D12424), cool fill.
      Ambient kept low — flat white light is what desaturates the red. */
   scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-  var key = new THREE.DirectionalLight(0xffffff, 1.2);
+  var key = new THREE.DirectionalLight(0xffffff, 0.8);
   key.position.set(5, 8, 6);
   scene.add(key);
   var rim = new THREE.DirectionalLight(0xd12424, 1.6);
   rim.position.set(-6, 4, -6);
   scene.add(rim);
-  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.5);
+  var fill = new THREE.DirectionalLight(0xbfd4ff, 0.4);
   fill.position.set(-4, 2, 7);
   scene.add(fill);
 
@@ -138,11 +138,15 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     model.traverse(function (o) {
       if (o.isMesh && o.material && /paint/i.test(o.material.name || '')) {
         o.material.color.copy(RED);
-        o.material.roughness = 0.28;
+        o.material.roughness = 0.35;
         o.material.metalness = 0;
-        /* blur the clearcoat mirror so bright strips smear into a soft
-           sheen instead of a sharp white band on the bumper fascia */
-        if ('clearcoatRoughness' in o.material) o.material.clearcoatRoughness = 0.3;
+        /* Kill the clearcoat lobe outright. The pale band on the nose
+           is the clearcoat's white specular highlight from the key
+           light — it sits exactly where the nose faces the camera at
+           front views, and no amount of dimming the room lights
+           moves it. Without it, the paint's gloss comes from the
+           soft red environment reflection instead. */
+        if ('clearcoat' in o.material) o.material.clearcoat = 0;
         /* tame the environment reflection on the paint — it was the
            main source of the white-pink washout on hood and bumper */
         if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.4;

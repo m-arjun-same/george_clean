@@ -224,11 +224,9 @@ section{padding:var(--space-l) var(--pad)}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
-  .hscroll{flex-direction:column}
-  .hpanel{flex-basis:auto;min-height:0;grid-template-columns:1fr;padding:var(--space-m) var(--pad)}
+  .hpanel{flex:0 0 100vw;min-height:100svh;grid-template-columns:1fr;padding:var(--space-m) var(--pad) 0}
   .hpanel figure{grid-row:auto;grid-column:1;margin-top:var(--gap-l)}
-  .hpanel figure img{height:38rem}
-  .hcounter{display:none}
+  .hpanel figure img{height:30rem}
   .gallery-trio{grid-template-columns:1fr}
   .gallery-trio img{aspect-ratio:16/10}
   .gallery-strip{grid-template-columns:1fr}

@@ -125,6 +125,17 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   new GLTFLoader().load('assets/gallardo.glb', function (gltf) {
     model = gltf.scene;
+    /* Buddy: the car itself is red — recolour the body paint materials
+       (gallardo_paint / gallardo_paint.001, both clearcoat) and give the
+       paint a glossier finish; glass, chrome, tyres and lights untouched */
+    var RED = new THREE.Color(0xd12424);
+    model.traverse(function (o) {
+      if (o.isMesh && o.material && /paint/i.test(o.material.name || '')) {
+        o.material.color.copy(RED);
+        o.material.roughness = 0.32;
+        o.material.metalness = 0;
+      }
+    });
     var box = new THREE.Box3().setFromObject(model);
     var size = new THREE.Vector3();
     box.getSize(size);

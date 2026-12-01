@@ -31,13 +31,12 @@
   if (!window.gsap || !window.Lenis) { showAll(); return; }
   gsap.registerPlugin(ScrollTrigger);
 
-  var lenis = new Lenis({ duration: 1.15, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+  var lenis = new Lenis({ duration: 1.15, smoothTouch: true, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
   gsap.ticker.lagSmoothing(0);
 
   var BEZZY = 'cubic-bezier(0.8,0,0,1)';
-  var desktop = window.matchMedia('(min-width: 901px)').matches;
 
   /* Hero + manifesto: blur-to-sharp line rise (the reference load reveal) */
   gsap.fromTo('.hero-title .line-inner',
@@ -85,10 +84,11 @@
       scrollTrigger: { trigger: stmt, start: 'top 82%', end: 'bottom 45%', scrub: true } });
   }
 
-  /* Pinned horizontal scroll — Approach (3) and Services (5). Desktop only; stacked on mobile. */
+  /* Pinned horizontal scroll — Approach (3) and Services (5), all screens.
+     Mobile keeps the pin too: panels go full-width with text over image. */
   function pinHorizontal(wrapId, counterId, count) {
     var wrap = document.getElementById(wrapId);
-    if (!wrap || !desktop) return;
+    if (!wrap) return;
     var track = wrap.querySelector('.hscroll');
     var counter = document.getElementById(counterId);
     var amount = function () { return track.scrollWidth - window.innerWidth; };

@@ -32,8 +32,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   camera.position.set(0, 1.6, 8.4);
   camera.lookAt(0, 0.6, 0);
 
-  /* Studio lights: white key, red rim (brand #D12424), cool fill */
-  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  /* Studio lights: white key, red rim (brand #D12424), cool fill.
+     Ambient kept low — flat white light is what desaturates the red. */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
   var key = new THREE.DirectionalLight(0xffffff, 1.2);
   key.position.set(5, 8, 6);
   scene.add(key);
@@ -44,7 +45,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   fill.position.set(-4, 2, 7);
   scene.add(fill);
 
-  /* Fake studio environment so the clearcoat paint has something to reflect */
+  /* Fake studio environment so the clearcoat paint has something to reflect.
+     EVERYTHING in the room is red or near-black: any reflection the paint
+     picks up is red, never white — white reflections were washing the
+     hood and bumper to pink as the car rotated. */
   try {
     var pmrem = new THREE.PMREMGenerator(renderer);
     var env = new THREE.Scene();
@@ -63,10 +67,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
       m.lookAt(0, 0, 0);
       env.add(m);
     }
-    strip(0, 4.8, 0, 14, 4, 0xffffff, 3);      /* softbox above — dim, so the hood stays red */
+    strip(0, 4.8, 0, 14, 4, 0xd12424, 2.5);     /* red softbox above */
     strip(-9, 2, 0, 4, 3, 0xd12424, 2.5);      /* red strip left */
-    strip(9, 2, 0, 4, 3, 0xd12424, 1.5);       /* red strip right — was white, its reflection washed the bumper pink */
-    strip(0, 2, -9, 10, 3, 0xffffff, 0.9);     /* back glow */
+    strip(9, 2, 0, 4, 3, 0xd12424, 1.5);       /* red strip right */
+    strip(0, 2, -9, 10, 3, 0xd12424, 0.8);     /* red back glow */
     scene.environment = pmrem.fromScene(env, 0.06).texture;
     pmrem.dispose();
   } catch (e) { /* reflections optional */ }
@@ -139,6 +143,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
         /* blur the clearcoat mirror so bright strips smear into a soft
            sheen instead of a sharp white band on the bumper fascia */
         if ('clearcoatRoughness' in o.material) o.material.clearcoatRoughness = 0.3;
+        /* tame the environment reflection on the paint — it was the
+           main source of the white-pink washout on hood and bumper */
+        if ('envMapIntensity' in o.material) o.material.envMapIntensity = 0.4;
       }
     });
     var box = new THREE.Box3().setFromObject(model);
